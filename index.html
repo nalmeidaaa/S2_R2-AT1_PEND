@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atividade 2</title>
+    <title>Atividade 3</title>
     <!-- Importa o CSS do Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
@@ -18,19 +18,28 @@
 
         <!-- Título da loja -->
         <h1 id="tituloLoja" class="text-center mb-4">
-            Página de alteração de texto
+            Lista
         </h1>
         <div class="mb-3">
             <div class="card shadow p-3 p-md-4">
-                <p id="mensagem" class="fw-bold">Clique no botão para mudar esse texto</p>
+                <!-- form-label: estiliza o label -->
+                <!-- small: texto pequeno -->
+                <label for="valor" class="form-label small">Item</label>
 
-                <button id="btnAlterar" class="btn btn-success">
-                    Alterar
+                <!-- form-control: estiliza o input -->
+                <!-- form-control-sm: tamanho pequeno -->
+                <input type="valor" class="form-control form-control-sm" id="valor" placeholder="Insira o item"><br>
+
+                <button id="btnAdicionar" class="btn btn-success">
+                    Adicionar
                 </button>
 
-
+                <ul class="lista"></ul>
             </div>
+
+
         </div>
+
     </main>
 
     <!-- Script JavaScript -->
