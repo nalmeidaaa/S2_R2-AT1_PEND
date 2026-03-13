@@ -1,41 +1,56 @@
 let valor = document.getElementById("inputTarefa");
 let btnAdicionar = document.querySelector("#btnAdicionar");
 let mensagem = document.getElementById("mensagem");
-let valorArmazenado
-
-// Criei um novo item
-// Para eu adicionar o item na página, preciso dizer onde ele vai ficar na página:
-let item = document.querySelector("#listaTarefas");
-
+let lista = document.querySelector("#listaTarefas");
 
 btnAdicionar.addEventListener("click", () => {
-    valorArmazenado = valor.value
+    let tarefa = valor.value;
 
-    if (valorArmazenado) {
-        let novoLi
-        let novoBotao
+    if (tarefa) {
+        // Criando os elementos
+        let novoLi = document.createElement("li");
+        let novoLabel = document.createElement("label");
+        let checkbox = document.createElement("input");
+        let btnRemover = document.createElement("button");
 
-        novoLi = document.createElement("li");
-        novoLi.className = "d-flex justify-content-between align-items-center mb-2";
-        novoLi.innerText = valorArmazenado
+        // Configurando o Li (Flexbox para alinhar tudo na linha)
+        novoLi.className = "list-unstyled d-flex align-items-center justify-content-between mb-2";
 
-        item.appendChild(novoLi); // .appendChild adiciona elemento filho ao final do elemento pai.
+        // Configurando Checkbox e Texto (dentro da Label)
+        checkbox.type = "checkbox";
+        checkbox.className = "form-check-input me-2"; // me-2 dá espaço à direita
 
-        novoBotao = document.createElement("button"); // Crio um novo botão
-        novoBotao.className = "btn btn-danger float-end" // Deixo ele vermelho no canto
+        novoLabel.className = "form-check-label flex-grow-1"; // Faz o texto ocupar o espaço restante
+        novoLabel.appendChild(checkbox);
+        novoLabel.append(tarefa); // Adiciona o texto após o checkbox
 
-        novoBotao.textContent = "Remover" // Escrevo o texto do botão (remover)
-        novoLi.appendChild(novoBotao) // Adiciono o botão como elemento filho do novoLi
+        // Configurando Botão Remover
+        btnRemover.className = "btn btn-danger btn-sm ms-2";
+        btnRemover.textContent = "Remover";
+        btnRemover.onclick = () => {
+            novoLi.remove()
+        };
 
-        mensagem.innerText = "Tarefa adicionada com sucesso!"
+        // Montando a estrutura e adicionando na tela
+        novoLi.appendChild(novoLabel);
+        novoLi.appendChild(btnRemover);
+        lista.appendChild(novoLi);
+
+        mensagem.innerText = "Tarefa adicionada!";
         mensagem.className = "text-success fw-bold";
-        valor.value = ""
+        valor.value = "";
 
-        novoBotao.addEventListener("click", () => {
-            novoLi.remove(novoLi)
-        })
+        checkbox.addEventListener("click", () => {
+            if (checkbox.checked) {
+                novoLabel.classList.add("text-success"); // Verde se marcado
+                novoLabel.style.textDecoration = "line-through"; // risca o texto
+            } else {
+                novoLabel.classList.remove("text-success"); // Volta ao normal
+                novoLabel.style.textDecoration = "none";
+            }
+        });
     } else {
-        mensagem.innerText = "Tarefa vazia!"
+        mensagem.innerText = "Digite algo primeiro!";
         mensagem.className = "text-danger fw-bold";
     }
-})
+});
